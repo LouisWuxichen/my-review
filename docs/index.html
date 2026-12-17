@@ -9,21 +9,22 @@
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#fff9fa" />
     <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://voyage-shared-log.xlxfyzs134679.chatgpt.site; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./app.webmanifest">
 <link rel="preload" as="image" type="image/avif" href="./hero.avif" media="(min-width: 701px)">
 <link rel="preload" as="image" type="image/avif" href="./mobile.avif" media="(max-width: 700px)">
 <title>Louis 的航海手账</title>
     <link rel="icon" href="./icon-192.png" />
-    <link rel="stylesheet" href="./style-50d62baa5d6b.css" />
-    <script type="module" src="./journal-b7b2b6faf948.js"></script>
+    <link rel="stylesheet" href="./style-2b969b0c8ed0.css" />
+    <script type="module" src="./journal-2981ca6e0a2e.js"></script>
   </head>
   <body>
     <nav aria-label="主栏目">
       <div class="w navline">
         <div id="nav"></div>
-        <button id="search" aria-label="搜索全站">
+        <button id="writeEntry" class="btn q" aria-label="填写记录">填写</button
+        ><button id="search" aria-label="搜索全站">
           <svg
             viewBox="0 0 24 24"
             width="22"
@@ -38,19 +39,41 @@
         </button>
       </div>
     </nav>
-    <aside id="pending" role="status">
-      本机未存好，请先备份并检查可用空间。<button id="retry">重试</button>
+    <div class="publicLine" role="status"><strong>公开共用</strong><span>所有人都能查看和编辑，请勿填写隐私。</span><span id="publicStatus">正在同步…</span></div><aside id="pending" role="status">
+      尚未同步到云端。<button id="retry">重试</button><span id="conflict" hidden>其他人修改了同一条记录。<button id="useRemote">采用云端版本</button><button id="useMine">保留我的修改</button></span>
     </aside>
     <aside id="mail"></aside>
     <main><div class="w band">正在打开手账…</div></main>
     <footer>
       <div class="w top">
-        <span id="localStatus">记录仅保存在本机浏览器</span>
+        <span id="localStatus">公开共用</span>
         <div class="acts">
           <a href="#import/trash">回收站</a><button id="motion">动 / 静</button>
         </div>
       </div>
     </footer>
+    <dialog id="entry" aria-labelledby="entryTitle">
+      <div class="top">
+        <h2 id="entryTitle">填写记录</h2>
+        <button class="btn q" type="button" id="entryCancel">取消</button>
+      </div>
+      <div class="entryGrid">
+        <label>栏目<select id="entryBook" aria-label="栏目"></select></label>
+        <label
+          >新增或修改<select id="entryRow" aria-label="选择已有记录"></select
+        ></label>
+      </div>
+      <form id="entryForm" autocomplete="off">
+        <div id="entryFields" class="entryGrid"></div>
+        <div class="entryActions">
+          <p id="entryMessage" role="status"></p>
+          <div class="acts">
+            <button type="button" class="btn q" id="entryNew">新增记录</button>
+            <button type="submit" class="btn" id="entrySave">保存新增</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
     <dialog id="finder">
       <div class="top">
         <h2>翻找记录</h2>

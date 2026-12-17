@@ -16,3 +16,4 @@ exports/
 
 # Blank workbook bundled with the site
 !/docs/template.xlsx
+!/docs/daily.xlsx
