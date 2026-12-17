@@ -13,3 +13,6 @@ exports/
 *.csv
 *.local.json
 *.backup.json
+
+# Blank workbook bundled with the site
+!/docs/template.xlsx
