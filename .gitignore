@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+node_modules/
+private/
+data/
+backups/
+exports/
+*.xlsx
+*.xls
+*.csv
+*.local.json
+*.backup.json
